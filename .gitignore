@@ -13,3 +13,6 @@ qa-output
 
 # cópia usada para publicar no Cloudflare Pages
 .pages-out
+
+undefined/
+.claude/scheduled_tasks.lock

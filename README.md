@@ -1,61 +1,63 @@
-# Villa Vick's: site e cardápio digital
+# Villa Vick's: website and digital menu
 
-Site responsivo da hamburgueria, pizzaria e grill **Villa Vick's**, em Itapecuru-Mirim (MA), com cardápio completo, cardápio digital para as mesas e contato direto por WhatsApp.
+Responsive website for **Villa Vick's**, a burger, pizza and grill restaurant in Itapecuru-Mirim (Maranhão, Brazil), with the full menu, a table-side digital menu and direct WhatsApp contact.
 
-**[Ver no ar](https://villa-vicks.joaomarcelo7730.workers.dev)**
+**[View live](https://villa-vicks.joaomarcelo7730.workers.dev)** · [Leia em português](README.pt-BR.md)
 
-**Stack:** React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · GSAP · Cloudflare Workers (arquivos estáticos)
+**Stack:** React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · GSAP · Cloudflare Workers (static assets)
 
-## O que o site entrega
+The site content is in Brazilian Portuguese, since it serves local customers.
 
-- **Abertura animada:** papel kraft rasgando revela a marca, com rolagem suave.
-- **Cardápio completo:** 66 pratos (Burger, Pizza e Grill) com foto.
-- **Cardápio digital de mesa:** página própria, gerada no build, pensada para abrir por QR code no salão.
-- **Mapa estático:** tiles do OpenStreetMap recoloridos na paleta da marca e servidos como imagem WebP (cerca de 50 KB), em vez de um mapa incorporado.
-- **WhatsApp por seção:** links com mensagem pré-preenchida para burger, pizza e grill.
-- **Mobile primeiro:** layout pensado para o navegador do Instagram e do WhatsApp, com toque otimizado.
-- **SEO local:** `sitemap.xml`, `robots.txt`, `404.html`, schema `LocalBusiness` (JSON-LD) e tags Open Graph.
+## What the site delivers
 
-## Decisões de engenharia
+- **Animated intro:** a kraft-paper tear reveals the brand, with smooth scrolling.
+- **Full menu:** 66 dishes (burgers, pizzas and grill) with photos.
+- **Table digital menu:** a standalone page generated at build time, meant to be opened by QR code in the dining room.
+- **Static map:** OpenStreetMap tiles recolored to the brand palette and served as a WebP image (about 50 KB) instead of an embedded map.
+- **WhatsApp per section:** links with a pre-filled message for burgers, pizzas and grill.
+- **Mobile first:** designed for the Instagram and WhatsApp in-app browsers, with touch-optimized controls.
+- **Local SEO:** `sitemap.xml`, `robots.txt`, `404.html`, `LocalBusiness` schema (JSON-LD) and Open Graph tags.
 
-**Altura de viewport estável.** A barra de endereço do celular aparece e some e faz a página "pular". `src/lib/stable-vh.ts` registra a menor e a maior altura vistas e expõe as variáveis CSS `--vh` e `--svh`, respeitando `prefers-reduced-motion`.
+## Engineering decisions
 
-**Mapa como imagem.** `scripts/build-map.mjs` baixa os tiles, recolore para a paleta da marca e gera WebP. O resultado carrega sem requisição de terceiros e funciona offline; o clique abre a rota no Google Maps.
+**Stable viewport height.** The mobile address bar shows and hides and makes the page "jump". `src/lib/stable-vh.ts` records the smallest and largest heights seen and exposes the CSS variables `--vh` and `--svh`, respecting `prefers-reduced-motion`.
 
-**Páginas geradas no build.** `scripts/build-cardapio.mjs` gera o HTML do cardápio de mesa e `scripts/finalize-dist.mjs` produz `robots.txt`, `sitemap.xml` e `404.html`, então o site publicado é 100% estático.
+**Map as an image.** `scripts/build-map.mjs` downloads the tiles, recolors them to the brand palette and outputs WebP. It loads with no third-party requests and works offline; clicking opens directions in Google Maps.
 
-## Como rodar
+**Build-time pages.** `scripts/build-cardapio.mjs` generates the table-menu HTML and `scripts/finalize-dist.mjs` produces `robots.txt`, `sitemap.xml` and `404.html`, so the deployed site is 100% static.
+
+## Running locally
 
 ```bash
 npm install
-npm run dev          # servidor de desenvolvimento em http://localhost:5173
-npm run typecheck    # checagem de tipos
-npm run build        # tipos, build, arquivos de SEO e cardápio de mesa
-npm run preview      # build + servidor local do Cloudflare (wrangler dev)
-npm run deploy       # build + publicação
+npm run dev          # dev server at http://localhost:5173
+npm run typecheck    # type checking
+npm run build        # types, build, SEO files and table menu
+npm run preview      # build + local Cloudflare server (wrangler dev)
+npm run deploy       # build + deploy
 ```
 
-## Estrutura
+## Structure
 
 ```
 src/
   components/    Header, HeroIntro, Sections, MenuShowcase, MobileOrderBar, MapEmbed...
   lib/           stable-vh, whatsapp, menu-store, scroll-to, gsap...
-  data/          menu, contatos e metadados (site.ts)
+  data/          menu, contacts and metadata (site.ts)
   hooks/
-  index.css      propriedades customizadas e animações
+  index.css      custom properties and animations
 scripts/
-  build-map.mjs          imagens do mapa (OpenStreetMap para WebP)
-  build-cardapio.mjs     página HTML do cardápio digital
-  build-assets.mjs       otimização de imagens
-  finalize-dist.mjs      robots.txt, sitemap e 404.html
-docs/                    análise de SEO local
+  build-map.mjs          map images (OpenStreetMap to WebP)
+  build-cardapio.mjs     digital menu HTML page
+  build-assets.mjs       image optimization
+  finalize-dist.mjs      robots.txt, sitemap and 404.html
+docs/                    local SEO analysis
 ```
 
-## Desenvolvimento com agentes de IA
+## Development with AI agents
 
-O projeto foi desenvolvido com agentes de código (Claude Code). O repositório guarda o que orienta o agente: skills de design de interface, SEO local e performance web em `.agents/skills` e `.claude/skills` (versões travadas em `skills-lock.json`) e a análise de SEO local em `docs/`. O ciclo é: definir o comportamento e o conteúdo, deixar o agente implementar, e conferir o resultado com `npm run typecheck` e `npm run build` e no navegador antes de publicar.
+The project was built with coding agents (Claude Code). The repository keeps what guides the agent: UI design, local SEO and web performance skills in `.agents/skills` and `.claude/skills` (versions pinned in `skills-lock.json`), plus the local SEO analysis in `docs/`. The loop is: define behavior and content, let the agent implement, then verify with `npm run typecheck`, `npm run build` and in the browser before deploying.
 
-## Créditos
+## Credits
 
-Projeto de portfólio de [João Marcelo](https://github.com/jmarcelosn1): criação de sites para negócios locais.
+Portfolio project by [João Marcelo](https://github.com/jmarcelosn1): websites for local businesses.
